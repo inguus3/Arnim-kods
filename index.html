@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<title>Secure Event Access</title>
+
+<style>
+body {
+  background: #0d1117;
+  color: #00ff9d;
+  font-family: monospace;
+  padding: 40px;
+}
+
+#terminal {
+  max-width: 700px;
+  margin: auto;
+}
+
+input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #00ff9d;
+  color: #00ff9d;
+  font-family: monospace;
+  font-size: 16px;
+  width: 100%;
+  outline: none;
+}
+
+.hidden {
+  display: none;
+}
+
+.glitch {
+  font-size: 28px;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px #ff00c8; }
+  50% { text-shadow: -2px -2px #00fff9; }
+  100% { text-shadow: 2px 2px #ff00c8; }
+}
+</style>
+</head>
+
+<body>
+<div id="terminal">
+  <p>> system booting...</p>
+  <p>> checking life_status...</p>
+  <p>> result: routine_detected</p>
+  <p>> hint: type <b>upgrade life</b></p>
+  <br>
+  <span>> </span><input type="text" id="command" autofocus onkeydown="handleCommand(event)">
+  
+  <div id="output"></div>
+
+  <div id="surprise" class="hidden">
+    <br><br>
+    <div class="glitch">ACCESS GRANTED</div>
+    <br>
+    🎉 Tev ir ielūgums uz PASĀKUMS 🎉 <br><br>
+    📅 Datums: 27.03.2026 <br>
+    📍 Vieta: VEF kultūrvieta Spīdola <br><br>
+    👉 <a href="IEVIETO_SAiti_UZ_BILLETĒM" target="_blank" style="color:#00ff9d;">
+    Atvērt biļetes
+    </a>
+  </div>
+
+</div>
+
+<script>
+function handleCommand(event) {
+  if (event.key === "Enter") {
+    let input = document.getElementById("command").value.trim().toLowerCase();
+    let output = document.getElementById("output");
+
+    if (input === "upgrade life") {
+      output.innerHTML += "<p>> upgrading...</p>";
+      setTimeout(() => {
+        document.getElementById("surprise").classList.remove("hidden");
+      }, 1000);
+    } else {
+      output.innerHTML += "<p>> command not found</p>";
+    }
+
+    document.getElementById("command").value = "";
+  }
+}
+</script>
+
+</body>
+</html>
